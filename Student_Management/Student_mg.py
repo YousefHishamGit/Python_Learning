@@ -31,6 +31,7 @@ def calculate_average(name):
     degrees = students.get(clean_name)
     avg = sum(degrees) / len(degrees)
     print(f"Avg = {avg:.2f}%") 
+    return avg
 
 def get_top_student():
    top_name,top_degree=max(
@@ -42,6 +43,20 @@ def get_top_student():
 def delete_student(name):
     del students[name]
 
+def show_the_Rate():
+    for name in students:
+        avg= calculate_average(name)
+        if avg >= 90:
+            grade = "A"
+        elif avg >= 80:
+            grade = "B"
+        elif avg >= 70:
+            grade = "C"
+        elif avg >= 60:
+            grade = "D"
+        else:
+            grade = "F"
+        print(f"{name} the Grade: {grade}")
 
 
 def run():
@@ -53,7 +68,8 @@ def run():
         print("4. Calculate Student Average")
         print("5. Show Top Student")
         print("6. Delete Student")
-        print("7. Exit")
+        print("7. Show Grades")
+        print("8. Exit")
         choice = input("\nChoose an option: ").strip()
 
         if choice == "1":
@@ -78,6 +94,8 @@ def run():
             name = input("Enter student name to delete: ")
             delete_student(name)
         elif choice == "7":
+            show_the_Rate()    
+        elif choice == "8":
             print("Goodbye!")
             break
         else:
